@@ -1,0 +1,110 @@
+<!-- Google Analytics 4 Template -->
+<!-- Replace GA_MEASUREMENT_ID with your actual tracking ID for each site -->
+
+<!-- For sladehouse.ltd and 60daysofmadonna.com -->
+<!-- Add this to the <head> section of every page -->
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GA_MEASUREMENT_ID', {
+    page_title: document.title,
+    page_location: window.location.href,
+    send_page_view: true
+  });
+
+  // Optional: Track custom events
+  function trackEvent(eventName, parameters = {}) {
+    gtag('event', eventName, parameters);
+  }
+
+  // Example usage:
+  // trackEvent('button_click', { button_name: 'contact' });
+  // trackEvent('video_play', { video_title: 'intro' });
+  // trackEvent('download', { file_name: 'brochure.pdf' });
+</script>
+
+<!-- 
+TRACKING IDS TO CREATE:
+1. sladehouse.ltd - Create new GA4 property (Need to create in Google Analytics)
+2. 60daysofmadonna.com - Create new GA4 property (Need to create in Google Analytics)
+3. privatejoi.com - G-8EQXRJ3FSV (already set up)
+
+STEPS TO CREATE NEW GA4 PROPERTIES:
+1. Go to https://analytics.google.com/analytics/web/
+2. Click Admin (gear icon) in bottom left
+3. In Account column, select your account
+4. In Property column, click "Create Property"
+5. Enter property name (e.g., "sladehouse.ltd")
+6. Select reporting time zone and currency
+7. Click "Next" and complete business information
+8. Choose "Web" for platform
+9. Enter website URL and stream name
+10. Click "Create stream"
+11. Copy the Measurement ID (starts with G-)
+
+WHAT YOU'LL SEE IN ANALYTICS:
+- Page views and user sessions
+- Geographic data (countries/cities)
+- Device info (desktop/mobile/tablet)
+- Browser and OS data
+- Real-time visitor count
+- Popular pages and user flow
+- Custom events (if you add them)
+
+HOW TO ADD TO WORDPRESS/OTHER CMS:
+1. WordPress: Use "Insert Headers and Footers" plugin
+2. Static HTML: Add to <head> section of each page
+3. Template-based: Add to header template file
+
+PRIVACY CONSIDERATIONS:
+- Consider adding cookie consent banner
+- Update privacy policy to mention Google Analytics
+- Consider using GA4 with anonymized IP (built-in by default)
+-->
+
+<!-- Enhanced tracking for better insights -->
+<script>
+  // Track outbound links
+  document.addEventListener('click', function(e) {
+    if (e.target.tagName === 'A' && e.target.hostname !== window.location.hostname) {
+      gtag('event', 'click', {
+        event_category: 'outbound_link',
+        event_label: e.target.href,
+        transport_type: 'beacon'
+      });
+    }
+  });
+
+  // Track file downloads
+  document.addEventListener('click', function(e) {
+    if (e.target.tagName === 'A') {
+      const href = e.target.href;
+      const fileExtensions = /\.(pdf|doc|docx|xls|xlsx|ppt|pptx|zip|rar|mp3|mp4|avi|mov)$/i;
+      if (fileExtensions.test(href)) {
+        gtag('event', 'file_download', {
+          event_category: 'downloads',
+          event_label: href.split('/').pop(),
+          transport_type: 'beacon'
+        });
+      }
+    }
+  });
+
+  // Track scroll depth
+  let maxScroll = 0;
+  window.addEventListener('scroll', function() {
+    const scrollPercent = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+    if (scrollPercent > maxScroll && scrollPercent % 25 === 0) {
+      maxScroll = scrollPercent;
+      gtag('event', 'scroll', {
+        event_category: 'engagement',
+        event_label: scrollPercent + '%',
+        value: scrollPercent
+      });
+    }
+  });
+</script>

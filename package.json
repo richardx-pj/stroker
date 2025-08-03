@@ -1,0 +1,42 @@
+{
+  "name": "private_joi_2",
+  "version": "1.0.0",
+  "description": "A desktop application for 5-minute timed challenges with image slideshow and controlled interaction periods",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "test": "jest",
+    "web": "cd web && python3 -m http.server 8080",
+    "web-deploy": "node deploy-web.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^37.2.5",
+    "electron-builder": "^26.0.12",
+    "jest": "^30.0.5"
+  },
+  "build": {
+    "appId": "com.example.5minutechallenge",
+    "productName": "5-Minute Challenge",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.entertainment"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}

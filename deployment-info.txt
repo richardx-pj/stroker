@@ -1,0 +1,12 @@
+5-Minute Challenge Deployment
+============================
+Date: Fri  1 Aug 2025 23:50:17 BST
+Bucket: 5min-challenge-app-1754088609
+Region: us-east-1
+URL: http://5min-challenge-app-1754088609.s3-website-us-east-1.amazonaws.com
+
+To update:
+aws s3 sync ./web s3://5min-challenge-app-1754088609 --delete --profile default
+
+To delete:
+aws s3 rb s3://5min-challenge-app-1754088609 --force --profile default

@@ -1,0 +1,23 @@
+{
+    "name": "5-Minute Challenge",
+    "short_name": "5MinChallenge",
+    "description": "A 5-minute timed challenge with image slideshow and controlled interaction periods",
+    "start_url": "/",
+    "display": "fullscreen",
+    "background_color": "#000000",
+    "theme_color": "#000000",
+    "orientation": "landscape-primary",
+    "categories": ["entertainment", "games"],
+    "icons": [
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-Minute Challenge</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="A 5-minute timed challenge with image slideshow and controlled interaction periods">
+    
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8EQXRJ3FSV"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-8EQXRJ3FSV', {
+            page_title: '5-Minute Challenge',
+            page_location: window.location.href,
+            send_page_view: true
+        });
+        
+        // Custom events for app interactions
+        function trackEvent(eventName, parameters = {}) {
+            gtag('event', eventName, parameters);
+        }
+        
+        // Make trackEvent available globally
+        window.trackEvent = trackEvent;
+    </script>
+</head>
+<body>
+    <div id="app">
+        <!-- Image Display Area -->
+        <div id="image-container">
+            <img id="current-image" src="" alt="Challenge Image" style="display: none;">
+            <div id="no-images-message" class="message">
+                Click "Select Images" to start
+            </div>
+        </div>
+
+        <!-- State Message Overlay -->
+        <div id="state-overlay">
+            <h1 id="state-message">Hands off</h1>
+            <div id="state-countdown" style="display: none;"></div>
+        </div>
+
+        <!-- Timer Display -->
+        <div id="timer-display">
+            <span id="timer-text">5:00</span>
+        </div>
+
+        <!-- Control Panel -->
+        <div id="control-panel">
+            <div id="main-controls">
+                <button id="start-btn" class="control-btn primary">Start Challenge</button>
+                <button id="pause-btn" class="control-btn" disabled>Pause</button>
+                <button id="stop-btn" class="control-btn" disabled>Stop</button>
+            </div>
+
+            <div id="volume-control">
+                <label for="volume-slider">Volume:</label>
+                <input type="range" id="volume-slider" min="0" max="100" value="50">
+                <span id="volume-display">50%</span>
+            </div>
+
+            <div id="image-controls">
+                <input type="file" id="file-input" multiple accept="image/*" style="display: none;">
+                <button id="select-images-btn" class="control-btn">Select Images</button>
+                <button id="test-audio-btn" class="control-btn">Test Audio</button>
+                <div id="image-count">0 images selected</div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div id="instructions">
+            <h3>Instructions:</h3>
+            <ul>
+                <li>Select multiple images using the "Select Images" button</li>
+                <li>Click "Start Challenge" to begin the 5-minute session</li>
+                <li>Follow the on-screen instructions during different states</li>
+                <li>Use spacebar to start/pause, adjust volume as needed</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="web-app.js"></script>
+</body>
+</html>

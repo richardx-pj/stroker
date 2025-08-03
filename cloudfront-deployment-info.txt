@@ -1,0 +1,21 @@
+CloudFront + SSL Deployment for privatejoi.com
+==============================================
+Date: Sat  2 Aug 2025 11:02:46 BST
+Domain: privatejoi.com
+CloudFront Distribution: 
+SSL Certificate: arn:aws:acm:us-east-1:400643373158:certificate/a820cf65-ddbe-429a-84bf-cb020abd405a
+Route 53 Hosted Zone: Z06691633IA6JK9LJ79BY
+CloudFront Domain: 
+
+URLs:
+- https://privatejoi.com
+- https://www.privatejoi.com
+
+To update website:
+aws s3 sync ./web s3://5min-challenge-app-1754088609 --delete
+
+To invalidate CloudFront cache:
+aws cloudfront create-invalidation --distribution-id  --paths "/*"
+
+Nameservers to set at Fasthosts:
+ns-1866.awsdns-41.co.uk	ns-55.awsdns-06.com	ns-1002.awsdns-61.net	ns-1362.awsdns-42.org
