@@ -83,7 +83,7 @@ class WebImageManager {
     }
 
     validateImageFile(file) {
-        const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/bmp'];
+        const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/bmp', 'image/webp'];
         return validTypes.includes(file.type);
     }
 
@@ -704,7 +704,7 @@ class WebChallengeApp {
             });
 
             if (validFiles.length === 0) {
-                alert('No valid image files selected. Please select JPG, PNG, GIF, or BMP files.');
+                alert('No valid image files selected. Please select JPG, PNG, GIF, BMP, or WebP files.');
                 return;
             }
 

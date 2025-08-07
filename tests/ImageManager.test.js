@@ -136,6 +136,7 @@ describe('ImageManager', () => {
             expect(imageManager.validateImagePath('image.png')).toBe(true);
             expect(imageManager.validateImagePath('image.gif')).toBe(true);
             expect(imageManager.validateImagePath('image.bmp')).toBe(true);
+            expect(imageManager.validateImagePath('image.webp')).toBe(true);
         });
 
         test('should handle case insensitive extensions', () => {

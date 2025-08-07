@@ -73,7 +73,7 @@ class ImageManager {
     }
 
     validateImagePath(path) {
-        const validExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.bmp'];
+        const validExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp'];
         const extension = path.toLowerCase().substring(path.lastIndexOf('.'));
         return validExtensions.includes(extension);
     }
